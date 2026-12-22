@@ -1,0 +1,122 @@
+/* Grantline Design System — Tokens
+ * Neutral paper/carbon canvases, single restrained pine accent,
+ * editorial serif + clean sans + tabular monospace numerals.
+ */
+
+:root {
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii — crisp editorial corners, not bubbly pills */
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+
+  /* Layout */
+  --max-width: 1240px;
+  --header-height: 60px;
+
+  /* Light Theme (Default) — Neutral Warm Paper */
+  --bg-page: #faf9f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f2ee;
+  --bg-hover: #eceae4;
+
+  --border-hairline: #e4e2dc;
+  --border-strong: #ccc9c0;
+
+  --ink-primary: #141413;
+  --ink-secondary: #52504a;
+  --ink-muted: #76736a;
+
+  /* Accent — Deep Forest Pine */
+  --accent: #1b4332;
+  --accent-hover: #133124;
+  --accent-ink: #ffffff;
+  --accent-subtle: #edf5f1;
+  --accent-border: #bfd9cb;
+
+  /* Semantic */
+  --danger: #9b2c2c;
+  --danger-subtle: #fdf2f2;
+  --danger-border: #efcaca;
+
+  --warning: #8f4f0e;
+  --warning-subtle: #fef9ec;
+  --warning-border: #edd8a8;
+
+  --info: #374151;
+  --info-subtle: #f3f4f6;
+  --info-border: #d1d5db;
+
+  /* Stacked Bar Segments */
+  --bar-gift: #1b4332;
+  --bar-work: #7c6f5b;
+  --bar-loan: #b45309;
+  --bar-gap: #9b2c2c;
+  --bar-family: #4b5563;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme — Neutral Carbon */
+  --bg-page: #0c0c0d;
+  --bg-surface: #141416;
+  --bg-subtle: #1b1b1e;
+  --bg-hover: #242428;
+
+  --border-hairline: #27272b;
+  --border-strong: #3a3a40;
+
+  --ink-primary: #f4f4f2;
+  --ink-secondary: #a8a7a0;
+  --ink-muted: #7c7b75;
+
+  /* Accent — Sage Pine */
+  --accent: #52b788;
+  --accent-hover: #67c79a;
+  --accent-ink: #091510;
+  --accent-subtle: #13251d;
+  --accent-border: #234737;
+
+  /* Semantic */
+  --danger: #f87171;
+  --danger-subtle: #281516;
+  --danger-border: #5a2729;
+
+  --warning: #fbbf24;
+  --warning-subtle: #261f11;
+  --warning-border: #59461d;
+
+  --info: #cbd5e1;
+  --info-subtle: #1c1f26;
+  --info-border: #323742;
+
+  /* Stacked Bar Segments */
+  --bar-gift: #52b788;
+  --bar-work: #a69984;
+  --bar-loan: #e09132;
+  --bar-gap: #ef6c6c;
+  --bar-family: #71717a;
+}
