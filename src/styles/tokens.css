@@ -1,22 +1,23 @@
 /* Grantline Design System — Tokens
- * Neutral paper/carbon canvases, single restrained pine accent,
- * editorial serif + clean sans + tabular monospace numerals.
+ * Pure neutral canvases (white light, near-black dark), single deep pine accent,
+ * editorial Newsreader serif + DM Sans + IBM Plex Mono tabular numerals.
  */
 
 :root {
   /* Typography */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale */
+  --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 0.9375rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: 1.875rem;
-  --text-3xl: 2.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.125rem;
 
   /* Spacing */
   --space-1: 4px;
@@ -29,94 +30,101 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* Radii — crisp editorial corners, not bubbly pills */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 7px;
+  /* Radii — crisp editorial corners */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
 
   /* Layout */
-  --max-width: 1240px;
-  --header-height: 60px;
+  --max-width: 1220px;
+  --header-height: 54px;
 
-  /* Light Theme (Default) — Neutral Warm Paper */
-  --bg-page: #faf9f7;
+  /* Light Theme — Pure Neutral White Canvas */
+  --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-subtle: #f3f2ee;
-  --bg-hover: #eceae4;
+  --bg-subtle: #f6f6f7;
+  --bg-hover: #eeeeef;
+  --bg-header: rgba(255, 255, 255, 0.94);
 
-  --border-hairline: #e4e2dc;
-  --border-strong: #ccc9c0;
+  --border-hairline: #e4e4e7;
+  --border-strong: #c4c4cc;
 
-  --ink-primary: #141413;
-  --ink-secondary: #52504a;
-  --ink-muted: #76736a;
+  --ink-primary: #111113;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
 
-  /* Accent — Deep Forest Pine */
-  --accent: #1b4332;
-  --accent-hover: #133124;
+  /* Accent — Deep Botanical Pine (used only as accent) */
+  --accent: #14533c;
+  --accent-hover: #0e3d2c;
   --accent-ink: #ffffff;
-  --accent-subtle: #edf5f1;
-  --accent-border: #bfd9cb;
+  --accent-subtle: #f2f7f5;
+  --accent-border: #bfd8cc;
 
   /* Semantic */
-  --danger: #9b2c2c;
-  --danger-subtle: #fdf2f2;
-  --danger-border: #efcaca;
+  --danger: #b91c1c;
+  --danger-subtle: #fef2f2;
+  --danger-border: #fecaca;
 
-  --warning: #8f4f0e;
-  --warning-subtle: #fef9ec;
-  --warning-border: #edd8a8;
+  --warning: #9a5b0c;
+  --warning-subtle: #fefaf3;
+  --warning-border: #e5d5b5;
 
-  --info: #374151;
-  --info-subtle: #f3f4f6;
-  --info-border: #d1d5db;
+  --info: #3f3f46;
+  --info-subtle: #f4f4f5;
+  --info-border: #d4d4d8;
 
   /* Stacked Bar Segments */
-  --bar-gift: #1b4332;
-  --bar-work: #7c6f5b;
+  --bar-gift: #14533c;
+  --bar-work: #71717a;
   --bar-loan: #b45309;
-  --bar-gap: #9b2c2c;
-  --bar-family: #4b5563;
+  --bar-gap: #b91c1c;
+  --bar-family: #52525b;
+
+  /* Custom Select Chevron */
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] {
-  /* Dark Theme — Neutral Carbon */
-  --bg-page: #0c0c0d;
-  --bg-surface: #141416;
-  --bg-subtle: #1b1b1e;
-  --bg-hover: #242428;
+  /* Dark Theme — Pure Neutral Near-Black Canvas */
+  --bg-page: #0a0a0b;
+  --bg-surface: #111113;
+  --bg-subtle: #151518;
+  --bg-hover: #1e1e22;
+  --bg-header: rgba(10, 10, 11, 0.94);
 
-  --border-hairline: #27272b;
-  --border-strong: #3a3a40;
+  --border-hairline: #232327;
+  --border-strong: #383840;
 
-  --ink-primary: #f4f4f2;
-  --ink-secondary: #a8a7a0;
-  --ink-muted: #7c7b75;
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
 
-  /* Accent — Sage Pine */
-  --accent: #52b788;
-  --accent-hover: #67c79a;
-  --accent-ink: #091510;
-  --accent-subtle: #13251d;
-  --accent-border: #234737;
+  /* Accent — Desaturated Sage Pine */
+  --accent: #4ca97f;
+  --accent-hover: #5ebc91;
+  --accent-ink: #07130d;
+  --accent-subtle: #102019;
+  --accent-border: #1e3d2f;
 
   /* Semantic */
   --danger: #f87171;
-  --danger-subtle: #281516;
-  --danger-border: #5a2729;
+  --danger-subtle: #1c1213;
+  --danger-border: #4a2325;
 
-  --warning: #fbbf24;
-  --warning-subtle: #261f11;
-  --warning-border: #59461d;
+  --warning: #e5a93c;
+  --warning-subtle: #1b1710;
+  --warning-border: #45351a;
 
-  --info: #cbd5e1;
-  --info-subtle: #1c1f26;
-  --info-border: #323742;
+  --info: #a1a1aa;
+  --info-subtle: #18181b;
+  --info-border: #2e2e34;
 
   /* Stacked Bar Segments */
-  --bar-gift: #52b788;
-  --bar-work: #a69984;
-  --bar-loan: #e09132;
-  --bar-gap: #ef6c6c;
-  --bar-family: #71717a;
+  --bar-gift: #4ca97f;
+  --bar-work: #a1a1aa;
+  --bar-loan: #d9822b;
+  --bar-gap: #e05252;
+  --bar-family: #63636e;
+
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }

@@ -192,15 +192,19 @@ export function App() {
             onClick={() => setTab("ledger")}
             aria-label="Grantline home"
           >
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect width="32" height="32" rx="6" fill="var(--accent)" />
-              <path
-                d="M8 10h16M8 16h11M8 22h16"
-                stroke="var(--accent-ink)"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-              />
-              <circle cx="23" cy="16" r="2.2" fill="var(--accent-ink)" />
+            <svg
+              className="brand-mark"
+              width="20"
+              height="20"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect width="32" height="32" rx="4" fill="var(--ink-primary)" />
+              <rect x="6" y="8" width="20" height="2.2" fill="var(--bg-page)" />
+              <rect x="6" y="15" width="13" height="2.2" fill="var(--bg-page)" />
+              <rect x="21" y="15" width="5" height="2.2" fill="var(--accent)" />
+              <rect x="6" y="22" width="20" height="2.2" fill="var(--bg-page)" />
             </svg>
             <span className="brand-name">Grantline</span>
           </button>
@@ -255,44 +259,53 @@ export function App() {
             />
             <button
               type="button"
-              className="btn-ghost btn-sm"
+              className="btn-ghost"
               onClick={() => jsonImportRef.current?.click()}
               title="Import saved JSON backup"
+              aria-label="Import saved JSON backup"
             >
-              <FileUp size={13} aria-hidden="true" />
-              <span>Import</span>
+              <FileUp size={14} aria-hidden="true" />
+              <span className="header-action-label">Import</span>
             </button>
             <button
               type="button"
-              className="btn-ghost btn-sm"
+              className="btn-ghost"
               onClick={handleExportJson}
               disabled={offers.length === 0}
               title="Export offers as JSON backup"
+              aria-label="Export offers as JSON backup"
             >
-              <Download size={13} aria-hidden="true" />
-              <span>Export</span>
+              <Download size={14} aria-hidden="true" />
+              <span className="header-action-label">Export</span>
             </button>
             <ThemeToggle value={themePref} onChange={setThemePref} />
           </div>
         </div>
       </header>
 
-      <main className="main-container">
-        {importError && <div className="error-bar" style={{ marginBottom: "16px" }}>{importError}</div>}
-
-        {hasSampleData && offers.length > 0 && (
-          <div className="notice-bar no-print">
-            <span>
-              <strong>Sample Data:</strong> Loaded with 3 example offers anchored to real U.S.
-              Department of Education College Scorecard costs. Edit any number, decode your own
-              letter, or clear sample data.
+      {hasSampleData && offers.length > 0 && (
+        <div className="sample-strip no-print">
+          <div className="sample-strip-inner">
+            <span className="sample-strip-text">
+              <span className="sample-dot" aria-hidden="true" />
+              <span>
+                <strong style={{ color: "var(--ink-primary)", fontWeight: 500 }}>Sample data</strong>{" "}
+                · U.S. College Scorecard offers
+                <span className="sample-strip-long">
+                  {" "}— edit any figure or decode your own award letter
+                </span>
+              </span>
             </span>
-            <button type="button" className="btn btn-sm" onClick={handleClearAll}>
-              <RotateCcw size={12} aria-hidden="true" />
+            <button type="button" className="sample-clear-btn" onClick={handleClearAll}>
+              <RotateCcw size={11} aria-hidden="true" />
               <span>Clear sample data</span>
             </button>
           </div>
-        )}
+        </div>
+      )}
+
+      <main className="main-container">
+        {importError && <div className="error-bar">{importError}</div>}
 
         {tab === "ledger" && offers.length === 0 ? (
           <section className="empty-state">
@@ -323,46 +336,67 @@ export function App() {
           <>
             {tab === "ledger" && activeOffer && (
               <>
-                <div className="page-intro">
-                  <div>
-                    <h1>{activeOffer.schoolName}</h1>
-                    <p className="subtitle">
-                      Separating free gift aid from loans, origination fees, and 4-year tuition
-                      inflation using official {FEDERAL_RATES_2026_2027.academicYear} Federal Student
-                      Aid rates.
-                    </p>
-                  </div>
-                  <div style={{ display: "flex", gap: "8px" }} className="no-print">
-                    <button type="button" className="btn btn-sm" onClick={handleAddBlankOffer}>
-                      <Plus size={13} aria-hidden="true" />
-                      <span>New offer</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-danger-ghost btn-sm"
-                      onClick={() => handleDeleteOffer(activeOffer.id)}
-                    >
-                      <Trash2 size={13} aria-hidden="true" />
-                      <span>Delete offer</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="offer-strip no-print">
-                  <div className="offer-selector-list" role="tablist" aria-label="Saved offers">
+                <div className="offer-rail no-print">
+                  <div className="offer-tablist" role="tablist" aria-label="Saved offers">
                     {offers.map((o) => (
                       <button
                         key={o.id}
                         type="button"
                         role="tab"
                         aria-selected={o.id === activeOffer.id}
-                        className={`offer-chip ${o.id === activeOffer.id ? "active" : ""}`}
-                        onClick={() => setActiveOfferId(o.id)}
+                        className={`offer-tab ${o.id === activeOffer.id ? "active" : ""}`}
+                        onClick={(e) => { setActiveOfferId(o.id); e.currentTarget.scrollIntoView({ inline: "start", block: "nearest", behavior: "instant" }); }}
                       >
                         <span>{o.schoolName}</span>
                         {o.isSample && <span className="sample-tag">Sample</span>}
                       </button>
                     ))}
+                  </div>
+                  <div className="offer-rail-actions">
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={handleAddBlankOffer}
+                      title="Add new offer"
+                    >
+                      <Plus size={13} aria-hidden="true" />
+                      <span className="btn-label">New offer</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-danger-ghost"
+                      onClick={() => handleDeleteOffer(activeOffer.id)}
+                      title="Delete current offer"
+                      aria-label="Delete offer"
+                    >
+                      <Trash2 size={13} aria-hidden="true" />
+                      <span className="btn-label">Delete</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div className="page-intro page-intro--ledger">
+                  <div>
+                    <h1>{activeOffer.schoolName}</h1>
+                    <div className="statement-meta">
+                      {activeOffer.location && <span>{activeOffer.location}</span>}
+                      {activeOffer.location && (
+                        <span className="statement-meta-sep" aria-hidden="true">·</span>
+                      )}
+                      <span className="mono">{activeOffer.academicYear}</span>
+                      <span className="statement-meta-sep" aria-hidden="true">·</span>
+                      <span>
+                        Federal rates{" "}
+                        <span className="mono">
+                          {(FEDERAL_RATES_2026_2027.undergradSubsidized.apr * 100).toFixed(2)}%
+                        </span>{" "}
+                        Direct /{" "}
+                        <span className="mono">
+                          {(FEDERAL_RATES_2026_2027.parentPlus.apr * 100).toFixed(2)}%
+                        </span>{" "}
+                        PLUS
+                      </span>
+                    </div>
                   </div>
                 </div>
 

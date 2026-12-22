@@ -38,8 +38,8 @@ async function showCaption(page, title, subtitle) {
         left: "50%",
         transform: "translateX(-50%)",
         zIndex: "99999",
-        background: "rgba(20, 20, 19, 0.93)",
-        color: "#faf9f7",
+        background: "rgba(17, 17, 19, 0.94)",
+        color: "#f4f4f5",
         padding: "11px 20px",
         borderRadius: "6px",
         border: "1px solid rgba(255,255,255,0.14)",
@@ -67,7 +67,7 @@ async function showSlate(page, heading, badge, bullets, footer) {
         position: "fixed",
         inset: "0",
         zIndex: "100000",
-        background: "#0c0c0d",
+        background: "#0a0a0b",
         color: "#f4f4f2",
         display: "flex",
         flexDirection: "column",
@@ -80,10 +80,10 @@ async function showSlate(page, heading, badge, bullets, footer) {
       document.body.appendChild(el);
     }
     el.innerHTML = `
-      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#52b788;border:1px solid #234737;background:#13251d;padding:6px 14px;border-radius:4px;margin-bottom:22px;">${b}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#52b788;border:1px solid #234737;background:#13251d;padding:6px 14px;border-radius:4px;margin-bottom:22px;">${b}</div>
       <div style="font-family:'Newsreader',Georgia,serif;font-size:50px;font-weight:500;letter-spacing:-0.02em;margin-bottom:16px;">${h}</div>
       <div style="max-width:760px;font-size:18px;color:#a8a7a0;line-height:1.65;margin-bottom:28px;">${bl.map((x) => "<div style='margin:7px 0'>" + x + "</div>").join("")}</div>
-      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#7c7b75;">${f}</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#7c7b75;">${f}</div>
     `;
   }, { h: heading, b: badge, bl: bullets, f: footer });
 }
@@ -270,7 +270,7 @@ try {
   await showCaption(
     page,
     "9. Accessible Editorial Design System",
-    "Neutral paper light mode, neutral carbon dark mode, responsive mobile layout, JSON backup, and zero backend dependencies."
+    "Pure white light mode, neutral near-black dark mode, responsive mobile layout, JSON backup, and zero backend dependencies."
   );
   await hold(page, 7);
 
